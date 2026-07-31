@@ -26,7 +26,6 @@ class GridExamplePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // สร้างข้อมูลจำลองสำหรับนำมาแสดงผลใน Grid
     final List<String> items = List.generate(
       20,
       (index) => 'Item ${index + 1}',
@@ -37,15 +36,14 @@ class GridExamplePage extends StatelessWidget {
         title: const Text('Responsive GridView'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      // โค้ดส่วน GridView.builder จากในภาพ
       body: GridView.builder(
         padding: const EdgeInsets.all(12),
         itemCount: items.length,
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 200, // กำหนดความกว้างสูงสุดต่อช่อง
+          maxCrossAxisExtent: 200,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 1, // กำหนดสัดส่วนของช่อง (1 คือสี่เหลี่ยมจัตุรัส)
+          childAspectRatio: 1,
         ),
         itemBuilder: (context, i) => Card(
           elevation: 2,
